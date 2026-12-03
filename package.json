@@ -1,11 +1,11 @@
 {
   "name": "contrails",
   "version": "1.0.0",
-  "description": "AI growth vs. cyber threats: MATLAB analysis of CVE, CISA KEV and FBI IC3 data, shown as an animated chart",
+  "description": "Cybersecurity research project: how AI has changed cyberattacks, with a timeline of AI-enabled incidents and CVE, CISA KEV and FBI IC3 data",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "preview-results": "node scripts/preview-results.js"
+    "analyze": "node scripts/analyze.js"
   },
   "engines": { "node": ">=18" },
   "license": "MIT"

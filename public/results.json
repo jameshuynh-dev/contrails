@@ -1,5 +1,5 @@
 {
-  "generated_by": "preview-results.js (JavaScript mirror; run matlab/analyze_threats.m to regenerate)",
+  "generated_by": "scripts/analyze.js",
   "generated_at": "2026-12-03",
   "cutoff_year": 2022,
   "ai": {

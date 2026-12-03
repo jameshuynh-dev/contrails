@@ -1,12 +1,29 @@
-# Contrails: AI growth vs. cyber threats
+# Contrails: how AI is changing cyberattacks
 
-Did cyber threats grow faster as AI took off? This project compares four threat measures against AI research growth from 2015 to 2025, analyzes them in MATLAB, and shows the result as an animated "jet contrail" chart.
+A cybersecurity research project for CMSC 4083 (Cybersecurity) at the University of Central Oklahoma, Fall 2026.
 
-## AI incident timeline
+**Live site:** https://contrails-production.up.railway.app
 
-`public/incidents.json` lists documented cyberattacks and turning points where AI did real work, from the 2019 voice-clone CEO fraud to 2026 AI-assisted mass intrusions, grouped into five escalation levels. Each entry links its source. Add new incidents to that file; the timeline and the chart's axis markers update automatically.
+## Research questions
 
-## What it measures
+1. How has the role of AI in real cyberattacks changed since generative AI became public in late 2022?
+2. Do public threat statistics (vulnerabilities, exploited vulnerabilities, reported cybercrime) show a matching rise?
+
+## What's in it
+
+### 1. AI incident timeline
+
+`public/incidents.json` lists documented cyberattacks and turning points where AI did real work, from a 2019 voice-clone CEO fraud to AI-assisted mass intrusions in 2026. Each entry records how AI was used, the impact and a source, and is grouped into five escalation levels:
+
+| Level | Name | What AI did |
+|---|---|---|
+| 0 | Novelty | Rare, one-off deepfake tricks |
+| 1 | Writing assistant | Criminal chatbots write phishing and BEC emails |
+| 2 | Deception at scale | Deepfakes steal millions; nation-states experiment with LLMs |
+| 3 | AI inside the attack | Malware calls LLMs live; AI agents execute intrusions |
+| 4 | Low-skill, high-scale | One operator with AI tools breaches hundreds of targets |
+
+### 2. Threat statistics, 2015 to 2025
 
 | Series | Source | File |
 |---|---|---|
@@ -15,39 +32,27 @@ Did cyber threats grow faster as AI took off? This project compares four threat 
 | Exploited vulnerabilities | CISA KEV catalog, grouped by CVE year | `data/kev_by_cve_year.csv` |
 | Cybercrime complaints and losses | FBI IC3 annual reports | `data/ic3.csv` |
 
-## Analysis (MATLAB)
+For each threat series, `scripts/analyze.js` compares it with AI growth three ways: a raw correlation, a correlation of year-over-year changes (which removes the shared upward trend), and a comparison of 2023 onward against the 2015 to 2022 trend.
 
-`matlab/analyze_threats.m` runs three tests for each threat series:
+## Findings so far
 
-1. **Raw correlation** with AI growth (`corrcoef`)
-2. **Year-over-year correlation** on log differences, which removes the shared time trend
-3. **Trend break**: fits exponential growth to 2015 to 2022 (`polyfit` on log values), projects it forward and measures how far 2023+ came in above or below it
+- AI's role in attacks has clearly escalated: from writing phishing emails (2023), to deepfake fraud worth millions (2024), to AI agents carrying out intrusions with little human involvement (2025 to 2026).
+- The yearly totals have mostly not broken above trend. The exception is disclosed vulnerabilities (CVEs), which also rose for unrelated reasons such as new CVE numbering authorities.
+- Takeaway: AI is changing how attacks are carried out faster than yearly public statistics can show.
 
-It writes `public/results.json` for the website and saves PNG charts to `matlab/figures/`.
+## Limitations
 
-```matlab
-cd matlab
-analyze_threats
-```
+- About 10 yearly data points per series, so the statistics are signals, not proof. Correlation is not causation.
+- Recent KEV years are undercounted, since exploited CVEs are added over time.
+- IC3 data is self-reported and in nominal dollars.
+- arXiv CS volume is only a rough stand-in for AI growth. 2016 and 2024 counts still need to be added.
+- The incident list is a curated sample of well-documented public cases, not a complete count.
 
-`scripts/preview-results.js` is a JavaScript mirror of the same math, used only to produce the first `results.json` before MATLAB was run.
-
-## Run the site
+## Run it
 
 ```bash
-npm start   # http://localhost:3000
+npm run analyze   # recompute public/results.json after editing data/
+npm start         # http://localhost:3000
 ```
 
-No dependencies. Deployed on Railway: every push to `main` redeploys.
-
-## Adding data
-
-Fill in or extend any CSV in `data/`, rerun `analyze_threats.m`, and push. The site rebuilds its chart, cards and findings from `results.json`.
-
-## Caveats
-
-- About 10 yearly data points per series: results are signals, not proof. Correlation is not causation.
-- CVE counts are inflated since 2024 by new CVE numbering authorities (for example the Linux kernel).
-- Recent KEV years are undercounted, since exploited CVEs are added over time.
-- IC3 data is self-reported, in nominal dollars.
-- arXiv CS volume is a rough stand-in for AI growth.
+Deployed on Railway; every push to `main` redeploys.

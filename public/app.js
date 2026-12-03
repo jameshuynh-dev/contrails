@@ -17,13 +17,10 @@
 
   // ---------- data ----------
   fetch('results.json').then(r => r.json()).then(init).catch(err => {
-    document.getElementById('meta').textContent = 'could not load results.json';
     console.error(err);
   });
 
   function init(res) {
-    document.getElementById('meta').textContent =
-      `GENERATED ${res.generated_at} · ${res.generated_by.startsWith('MATLAB') ? 'MATLAB' : 'PREVIEW'}`;
     const mk = (key, name, years, values, extra = {}) => {
       const pts = years.map((y, i) => [y, values[i]]).filter(([y, v]) => y >= X0 && y <= X1 && v > 0);
       const base = values[years.indexOf(BASE_YEAR)];

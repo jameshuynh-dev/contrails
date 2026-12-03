@@ -1,6 +1,6 @@
-// Mirror of matlab/analyze_threats.m, so the site has numbers before MATLAB is run.
-// Running the MATLAB script overwrites public/results.json with its own output.
-//   node scripts/preview-results.js
+// Computes the comparisons shown on the site and writes public/results.json.
+// Rerun after changing anything in data/:
+//   node scripts/analyze.js
 const fs = require('fs');
 const path = require('path');
 
@@ -65,7 +65,7 @@ const series = defs.map(([key, name, unit, { years, values }, source]) => {
 });
 
 const out = {
-  generated_by: 'preview-results.js (JavaScript mirror; run matlab/analyze_threats.m to regenerate)',
+  generated_by: 'scripts/analyze.js',
   generated_at: new Date().toISOString().slice(0, 10),
   cutoff_year: CUTOFF,
   ai: { name: 'AI research (arXiv CS papers)', source: 'arXiv yearly CS article counts', years: ai.map(r => r.Year), values: ai.map(r => r.CSArticles) },
