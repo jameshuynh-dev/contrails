@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contrails · AI growth vs. cyber threats</title>
+<meta name="description" content="Did cyber threats grow faster as AI grew? A MATLAB analysis of CVE, CISA KEV and FBI IC3 data, 2015 to 2025.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="dot"></span>CONTRAILS</div>
+  <div class="meta" id="meta">loading results…</div>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">AI growth vs. cyber threats · 2015 to 2025</p>
+    <h1>Did cyber threats speed up<br>as AI took off?</h1>
+    <p class="lede">Each line flies one measure of AI or cyber risk across the decade, scaled so they all start at 100 in 2017.
+      The dashed line marks ChatGPT's launch. Faint dashed trails show where each threat was headed before it.</p>
+  </section>
+
+  <section class="radar">
+    <div class="radar-head">
+      <div class="toggles" id="toggles"></div>
+      <button class="replay" id="replay" type="button">↻ Fly again</button>
+    </div>
+    <div class="canvas-wrap">
+      <canvas id="sky" aria-label="Animated chart of AI research growth and cyber threat measures from 2015 to 2025" role="img"></canvas>
+      <div class="tip" id="tip" hidden></div>
+    </div>
+    <p class="axis-note">Growth index, 2017 = 100, log scale. Hover a line for real values.</p>
+  </section>
+
+  <section class="cards" id="cards"></section>
+
+  <section class="findings">
+    <h2>What the data says</h2>
+    <div id="findings"></div>
+  </section>
+
+  <section class="method">
+    <h2>Method</h2>
+    <ol>
+      <li><b>Raw correlation.</b> Pearson r between yearly AI research volume and each threat measure. It comes out high for almost everything, because both go up just because time passes.</li>
+      <li><b>Year-over-year correlation.</b> The same test on yearly % changes (log differences), which removes the shared time trend. If AI drives threats, years with faster AI growth should also be years with faster threat growth.</li>
+      <li><b>Trend break.</b> Fit exponential growth to 2015 to 2022 and project it forward. If 2023 onward comes in above the projection, the threat accelerated after ChatGPT.</li>
+    </ol>
+    <h2>Caveats</h2>
+    <ul>
+      <li>Correlation is not causation. Only about 10 yearly data points per series, so every result here is a signal to look into, not proof.</li>
+      <li>CVE counts also rose because more organizations now assign CVEs. The Linux kernel became a CVE numbering authority in 2024 and filed thousands.</li>
+      <li>KEV is grouped by the year each CVE was assigned. Recent years are undercounted, because exploited bugs keep getting added later.</li>
+      <li>IC3 numbers are complaints people chose to report, in nominal dollars (not inflation-adjusted).</li>
+      <li>arXiv CS papers are a rough stand-in for AI growth. Machine learning makes up much of CS, but not all of it.</li>
+    </ul>
+    <h2>Sources</h2>
+    <ul class="sources" id="sources"></ul>
+  </section>
+</main>
+
+<footer>Built by James Huynh · analysis in MATLAB · <a href="https://github.com/jameshuynh-dev">github.com/jameshuynh-dev</a></footer>
+<script src="app.js"></script>
+</body>
+</html>
