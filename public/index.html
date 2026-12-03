@@ -15,11 +15,40 @@
 
 <main>
   <section class="hero">
-    <p class="eyebrow">AI growth vs. cyber threats · 2015 to 2025</p>
+    <p class="eyebrow">AI growth vs. cyber threats · 2015 to 2026</p>
     <h1>Did cyber threats speed up<br>as AI took off?</h1>
-    <p class="lede">Each line flies one measure of AI or cyber risk across the decade, scaled so they all start at 100 in 2017.
-      The dashed line marks ChatGPT's launch. Faint dashed trails show where each threat was headed before it.</p>
+    <p class="lede">A timeline of documented cyberattacks where AI did real work, and where AI's role escalated.
+      Below it, a decade of threat data tests whether the overall numbers moved too.</p>
   </section>
+
+  <section class="timeline" id="timeline">
+    <div class="sec-head">
+      <h2>01 · AI enters the attack chain</h2>
+      <p>Each marker is a documented incident or turning point. Size and color show severity. Click a marker for details.</p>
+    </div>
+    <div class="phases" id="phases"></div>
+    <div class="track-scroll">
+      <div class="track" id="track">
+        <div class="track-line"></div>
+        <div class="track-jet" id="trackJet" aria-hidden="true">
+          <svg viewBox="-16 -12 32 24" width="30" height="22"><path d="M13 0 2 -2 -4 -10 -7 -10 -4 -2.2 -9 -2 -12 -5.5 -13.5 -5.5 -12 0 -13.5 5.5 -12 5.5 -9 2 -4 2.2 -7 10 -4 10 2 2Z" fill="#fff"/><circle cx="-13" cy="0" r="2.2" fill="#ff6b6b"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="legend-sev">
+      <span><i class="sev s3"></i>Critical: major losses or many victims</span>
+      <span><i class="sev s2"></i>High: new capability or state actors</span>
+      <span><i class="sev s1"></i>Notable: early warning sign</span>
+      <span><i class="sev s0"></i>Milestone</span>
+    </div>
+    <div class="incidents" id="incidents"></div>
+  </section>
+
+  <div class="sec-head">
+    <h2>02 · Did the totals move?</h2>
+    <p>Each line flies one measure of AI or cyber risk across the decade, scaled so they all start at 100 in 2017.
+      The dashed line marks ChatGPT's launch. Faint dashed trails show where each threat was headed before it. Red diamonds on the axis mark incidents from the timeline.</p>
+  </div>
 
   <section class="radar">
     <div class="radar-head">
@@ -61,6 +90,7 @@
 </main>
 
 <footer>Built by James Huynh · analysis in MATLAB · <a href="https://github.com/jameshuynh-dev">github.com/jameshuynh-dev</a></footer>
+<script src="timeline.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

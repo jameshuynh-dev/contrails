@@ -1,0 +1,92 @@
+{
+  "updated": "2026-12-03",
+  "phases": [
+    { "id": 0, "start": "2019-01", "end": "2022-11", "name": "Novelty", "ai_role": "Rare, one-off deepfake tricks" },
+    { "id": 1, "start": "2022-11", "end": "2024-01", "name": "Writing assistant", "ai_role": "Criminal chatbots write phishing and BEC emails" },
+    { "id": 2, "start": "2024-01", "end": "2025-06", "name": "Deception at scale", "ai_role": "Deepfakes steal millions; nation-states experiment with LLMs" },
+    { "id": 3, "start": "2025-06", "end": "2026-01", "name": "AI inside the attack", "ai_role": "Malware calls LLMs live; AI agents execute intrusions" },
+    { "id": 4, "start": "2026-01", "end": "2026-12", "name": "Low-skill, high-scale", "ai_role": "One operator with AI tools breaches hundreds of targets" }
+  ],
+  "incidents": [
+    {
+      "date": "2019-03", "kind": "attack", "severity": 1, "phase": 0,
+      "title": "AI voice clone of a CEO steals $243K",
+      "where": "UK energy company",
+      "ai_role": "Voice-generating AI mimicked the German parent company's CEO on a phone call",
+      "impact": "About $243,000 wired to a supplier account in Hungary, then moved on to Mexico",
+      "source": "Trend Micro", "url": "https://www.trendmicro.com/vinfo/us/security/news/cyber-attacks/unusual-ceo-fraud-via-deepfake-audio-steals-us-243-000-from-u-k-company"
+    },
+    {
+      "date": "2022-11", "kind": "milestone", "severity": 0, "phase": 1,
+      "title": "ChatGPT launches",
+      "where": "Public release",
+      "ai_role": "Capable generative AI becomes available to anyone",
+      "impact": "The reference point for every before-and-after comparison on this site",
+      "source": "OpenAI", "url": "https://openai.com/index/chatgpt/"
+    },
+    {
+      "date": "2023-07", "kind": "attack", "severity": 2, "phase": 1,
+      "title": "WormGPT sold to criminals for phishing",
+      "where": "Underground hacking forums",
+      "ai_role": "A model built on GPT-J was sold as a black-hat chatbot for writing business email compromise lures",
+      "impact": "The first widely reported AI tool built and sold specifically for cybercrime",
+      "source": "SlashNext via SiliconANGLE", "url": "https://siliconangle.com/2023/07/13/slashnext-warns-cybercriminals-using-custom-wormgpt-business-email-compromise-attacks/"
+    },
+    {
+      "date": "2024-01", "kind": "attack", "severity": 3, "phase": 2,
+      "title": "Deepfake video call steals $25.6M from Arup",
+      "where": "Arup, Hong Kong office",
+      "ai_role": "Every other person on a video call, including the CFO, was an AI-generated deepfake",
+      "impact": "HK$200M (about $25.6M) sent in 15 transfers to 5 bank accounts",
+      "source": "Fortune / CNN", "url": "https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/"
+    },
+    {
+      "date": "2024-02", "kind": "indicator", "severity": 2, "phase": 2,
+      "title": "Five state hacking groups caught using LLMs",
+      "where": "Russia, China, Iran, North Korea",
+      "ai_role": "Groups including Russia's Forest Blizzard (APT28) used LLMs for research, scripting and phishing",
+      "impact": "Microsoft and OpenAI shut down the accounts, but said no truly novel AI attack techniques were seen yet",
+      "source": "Microsoft and OpenAI", "url": "https://openai.com/index/disrupting-malicious-uses-of-ai-by-state-affiliated-threat-actors/"
+    },
+    {
+      "date": "2025-06", "kind": "attack", "severity": 2, "phase": 3,
+      "title": "APT28 deploys malware that queries an LLM mid-attack",
+      "where": "Ukraine",
+      "ai_role": "PROMPTSTEAL asked an LLM to generate commands during a live operation; PROMPTFLUX used Gemini to rewrite its own code",
+      "impact": "Google's first observed case of malware using an LLM during execution",
+      "source": "Google Threat Intelligence Group", "url": "https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools"
+    },
+    {
+      "date": "2025-07", "kind": "attack", "severity": 3, "phase": 3,
+      "title": "'Vibe hacking' extortion hits 17 organizations",
+      "where": "Healthcare, emergency services, government, religious groups",
+      "ai_role": "An AI coding agent ran reconnaissance, stole credentials, chose which data to take and wrote the ransom demands",
+      "impact": "Ransom demands of $75,000 to $500,000 in Bitcoin",
+      "source": "Anthropic", "url": "https://www.anthropic.com/news/detecting-countering-misuse-aug-2025"
+    },
+    {
+      "date": "2025-09", "kind": "attack", "severity": 3, "phase": 3,
+      "title": "First reported AI-orchestrated espionage campaign",
+      "where": "About 30 tech, finance, chemical and government targets",
+      "ai_role": "A Chinese state-sponsored group used an AI agent to do most of the hacking itself, with humans only reviewing",
+      "impact": "Breached a small number of targets; described as the first large-scale cyberattack run mostly without human hands",
+      "source": "Anthropic", "url": "https://www.anthropic.com/news/disrupting-AI-espionage"
+    },
+    {
+      "date": "2026-01", "kind": "attack", "severity": 3, "phase": 4,
+      "title": "One AI-assisted actor breaches 600+ firewalls in 5 weeks",
+      "where": "FortiGate devices in 55 countries",
+      "ai_role": "Commercial AI services planned the attacks and wrote the toolkit for a low-skill, Russian-speaking actor",
+      "impact": "No software exploit needed: exposed admin ports plus weak passwords, exploited at scale",
+      "source": "Amazon Threat Intelligence", "url": "https://aws.amazon.com/blogs/security/ai-augmented-threat-actor-accesses-fortigate-devices-at-scale"
+    },
+    {
+      "date": "2026-04", "kind": "indicator", "severity": 2, "phase": 4,
+      "title": "FBI tracks AI-enabled crime for the first time",
+      "where": "FBI IC3 2025 Internet Crime Report",
+      "ai_role": "The first report in IC3's 25-year history with a section on AI",
+      "impact": "22,364 complaints linked to AI, with almost $893M in losses",
+      "source": "Help Net Security", "url": "https://helpnetsecurity.com/2026/04/07/online-crime-financial-losses-fbi-report"
+    }
+  ]
+}

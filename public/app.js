@@ -9,6 +9,10 @@
   const ctx = canvas.getContext('2d');
   const tip = document.getElementById('tip');
   let W = 0, H = 0, DPR = 1, pad = { l: 64, r: 28, t: 28, b: 42 };
+  let incidentMarks = [];
+  fetch('incidents.json').then(r => r.json()).then(d => {
+    incidentMarks = d.incidents.filter(i => i.kind !== 'milestone').map(i => { const [y, m] = i.date.split('-').map(Number); return { x: y + (m - .5) / 12, sev: i.severity, title: i.title }; });
+  }).catch(() => {});
   let lines = [], yMin = 50, yMax = 1000, start = performance.now(), puffs = [], stars = [], clouds = [];
 
   // ---------- data ----------
@@ -109,6 +113,12 @@
       ctx.fillStyle = yr <= sweepYear ? '#9fb3d1' : '#3f5070';
       if (W > 600 || yr % 2 === 1) ctx.fillText(yr, x, H - pad.b + 12);
     }
+    // incident diamonds on the x-axis
+    incidentMarks.filter(m => m.x <= X1 + .5).forEach(m => {
+      const x = sx(m.x), y = H - pad.b, r = 3 + m.sev * 1.3, on = sweepYear >= m.x;
+      ctx.fillStyle = on ? (m.sev === 3 ? '#ff5d5d' : m.sev === 2 ? '#ff9f43' : '#ffd166') : 'rgba(255,255,255,.15)';
+      ctx.beginPath(); ctx.moveTo(x, y - r); ctx.lineTo(x + r, y); ctx.lineTo(x, y + r); ctx.lineTo(x - r, y); ctx.closePath(); ctx.fill();
+    });
     // ChatGPT marker
     const cx = sx(CHATGPT), passed = sweepYear >= CHATGPT;
     ctx.strokeStyle = passed ? 'rgba(255,255,255,.55)' : 'rgba(255,255,255,.15)';
@@ -278,7 +288,7 @@
       <p><b>Once the shared trend is removed, the link weakens.</b> Comparing year-over-year changes, the average correlation falls to r = ${avgDiff.toFixed(2)}, and some series flip negative. Faster AI years were not reliably faster threat years.</p>
       <p><b>After ChatGPT:</b> ${up.length ? list(up) + ' came in well above the 2015 to 2022 trend' : 'no measure broke clearly above its trend'}${flat.length ? `, while ${list(flat)} landed at or below it` : ''}.
       The clearest acceleration is in vulnerability disclosures, not in confirmed exploitation or reported crime.</p>
-      <p><b>Bottom line:</b> this data does not show AI causing a broad rise in cyber threats yet. It does show a sharp rise in disclosed vulnerabilities since 2023, which is worth digging into with monthly data and AI-specific threat reports.</p>`;
+      <p><b>Bottom line:</b> two things are true at once. AI's <i>role</i> in attacks has clearly escalated: from writing phishing emails in 2023, to deepfakes stealing $25M in 2024, to AI agents carrying out intrusions themselves in 2025 and 2026 (see the timeline). But the <i>totals</i> in this yearly data have not broken sharply above trend, except for disclosed vulnerabilities. AI is changing how attacks are done faster than it is changing how many are counted, and yearly public data may simply be too slow and coarse to catch it yet</p>`;
   }
 
   function buildSources() {

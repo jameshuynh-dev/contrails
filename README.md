@@ -2,6 +2,10 @@
 
 Did cyber threats grow faster as AI took off? This project compares four threat measures against AI research growth from 2015 to 2025, analyzes them in MATLAB, and shows the result as an animated "jet contrail" chart.
 
+## AI incident timeline
+
+`public/incidents.json` lists documented cyberattacks and turning points where AI did real work, from the 2019 voice-clone CEO fraud to 2026 AI-assisted mass intrusions, grouped into five escalation levels. Each entry links its source. Add new incidents to that file; the timeline and the chart's axis markers update automatically.
+
 ## What it measures
 
 | Series | Source | File |
